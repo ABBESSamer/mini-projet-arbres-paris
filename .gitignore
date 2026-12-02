@@ -1,9 +1,12 @@
-# Données sources
+# Données sources : conservées localement
 data/raw/*
+!data/raw/.gitkeep
+# Données intermédiaires générées
 data/processed/*
+!data/processed/.gitkeep
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 # Jupyter
@@ -13,10 +16,17 @@ venv/
 # Fichiers temporaires
 *.log
 *.tmp
-# Environnements et secrets
+*.part
+# Variables d'environnement et secrets
 .env
 .env.*
-# Exceptions
 !.env.example
-# Fichiers générés
-outputs/
+# PostgreSQL : sauvegardes locales
+*.dump
+*.backup
+# Fichiers temporaires QGIS
+*.qgz~
+*.qgs~
+# Fichiers système
+.DS_Store
+Thumbs.db
