@@ -30,3 +30,5 @@ venv/
 # Fichiers système
 .DS_Store
 Thumbs.db
+# Fichier enrichi de nettoyage.py
+outputs/tables/arbres_enrichis.csv
