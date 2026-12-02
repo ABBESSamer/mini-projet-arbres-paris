@@ -1,0 +1,22 @@
+# Données sources
+data/raw/*
+data/processed/*
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Jupyter
+.ipynb_checkpoints/
+# IDE
+.vscode/
+# Fichiers temporaires
+*.log
+*.tmp
+# Environnements et secrets
+.env
+.env.*
+# Exceptions
+!.env.example
+# Fichiers générés
+outputs/
