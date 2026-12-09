@@ -133,7 +133,7 @@ try:
         COUNT(*) FILTER (WHERE categorie = 'Résilience faible') AS resilience_faible,
         COUNT(*) FILTER (WHERE categorie = 'Score absent') AS score_absent,
         COUNT(*) FILTER (WHERE categorie = 'Sans correspondance') AS sans_correspondance,
-        ROUND(100*COUNT(*) FILTER (WHERE categorie = 'Résilience élevée') / NULLIF(COUNT(*), 0), 2) AS proportion_resilience_elevee_pct
+        ROUND(100.0*COUNT(*) FILTER (WHERE categorie = 'Résilience élevée') / NULLIF(COUNT(*), 0), 2) AS proportion_resilience_elevee_pct
     FROM classement
     GROUP BY type_emplacement
     ORDER BY nombre_arbres_totale DESC;
