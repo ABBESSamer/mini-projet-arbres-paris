@@ -27,7 +27,7 @@ def valeur_numerique(valeur):
     texte = str(valeur).strip()
     if texte == "":
         return None
-    texte = texte.replace("\u00a0", "").replace("", "").replace(",", ".")
+    texte = texte.replace("\u00a0", "").replace(" ", "").replace(",", ".")
     return float(texte)
 
 # connexion postgres
