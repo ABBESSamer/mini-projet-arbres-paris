@@ -1,6 +1,3 @@
-# Données sources : conservées localement
-data/raw/*
-!data/raw/.gitkeep
 # Données intermédiaires générées
 data/processed/*
 !data/processed/.gitkeep
