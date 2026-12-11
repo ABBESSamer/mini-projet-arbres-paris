@@ -204,4 +204,4 @@ except Exception:
     raise
 finally:
     connexion.close()
-    print("Connexion fermée.")  
+    print("Connexion fermée.")
