@@ -1,3 +1,7 @@
+-- Suppression de la table existante pour pouvoir relancer le script
+DROP TABLE IF EXISTS stockage_carbone;
+
+-- Données de stockage carbone par essence (fichier ADEME)
 CREATE TABLE stockage_carbone (
     id_essence INTEGER PRIMARY KEY REFERENCES essences(id_essence),
     dimension_plus_20_m NUMERIC(8,2),
