@@ -4,11 +4,11 @@ from pathlib import Path
 from getpass import getpass
 
 # Etablissement des chemins
-RACINE = Path(__file__).resolve().parent.parent
+Racine = Path(__file__).resolve().parent.parent
 
-FICHIER_ARBRES = RACINE / "data/raw/les-arbres.csv"
-FICHIER_ESSENCES = RACINE / "data/raw/arboclimat-choix-des-essences.xlsx"
-FICHIER_CORRESPONDANCES = RACINE / "data/referentiel/taxons_correspondances.csv"
+Fichier_Arbres = Racine / "data/raw/les-arbres.csv"
+Fichier_Essences = Racine / "data/raw/arboclimat-choix-des-essences.xlsx"
+Fichier_Correspondances = Racine / "data/referentiel/taxons_correspondances.csv"
 
 # Fonctions utiles
 def normaliser_taxon(taxon):
@@ -51,9 +51,9 @@ try:
         # Lecture des fichiers
         print("\nLecture des fichiers...")
 
-        arbres = pd.read_csv(FICHIER_ARBRES,sep=";",encoding="utf-8-sig")
-        essences = pd.read_excel(FICHIER_ESSENCES)
-        correspondances = pd.read_csv(FICHIER_CORRESPONDANCES,encoding="utf-8-sig")
+        arbres = pd.read_csv(Fichier_Arbres,sep=";",encoding="utf-8-sig")
+        essences = pd.read_excel(Fichier_Essences)
+        correspondances = pd.read_csv(Fichier_Correspondances,encoding="utf-8-sig")
 
         print(f"Arbres : {len(arbres)}")
         print(f"Essences : {len(essences)}")

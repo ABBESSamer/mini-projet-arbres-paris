@@ -2,18 +2,18 @@ import pandas as pd
 from pathlib import Path
 
 # Chemins du projet
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data" / "raw"
+Base_Dir = Path(__file__).resolve().parent.parent
+Data_Dir = Base_Dir / "data" / "raw"
 
 # Fichiers sources
-ARBORES_PATH = DATA_DIR / "les-arbres.csv"
-BDD_ESSENCES_PATH = DATA_DIR / "bdd-choix-des-essences.csv"
-ARBOCLIMAT_PATH = DATA_DIR / "arboclimat-choix-des-essences.xlsx"
+Arbores_Path = Data_Dir / "les-arbres.csv"
+Bdd_Essences_Path = Data_Dir / "bdd-choix-des-essences.csv"
+ArboClimat_Path = Data_Dir / "arboclimat-choix-des-essences.xlsx"
 
 # Chargement des données
-df_arbres = pd.read_csv(ARBORES_PATH, sep=";", encoding="utf-8-sig")
-df_bdd_essences = pd.read_csv(BDD_ESSENCES_PATH, sep=",", encoding="utf-8-sig")
-df_arboclimat = pd.read_excel(ARBOCLIMAT_PATH)
+df_arbres = pd.read_csv(Arbores_Path, sep=";", encoding="utf-8-sig")
+df_bdd_essences = pd.read_csv(Bdd_Essences_Path, sep=",", encoding="utf-8-sig")
+df_arboclimat = pd.read_excel(ArboClimat_Path)
 
 # Fonction d'exploration générale
 def examiner_donnees(df, nom):

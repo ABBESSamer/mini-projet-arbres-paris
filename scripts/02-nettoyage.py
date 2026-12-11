@@ -2,23 +2,23 @@ import pandas as pd
 from pathlib import Path
 
 # Chemins du projet
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data" / "raw"
-PROCESSED_DIR = BASE_DIR / "data" / "processed"
-REFERENTIEL_DIR = BASE_DIR / "data" / "referentiel"
-CORRESPONDANCES_PATH = REFERENTIEL_DIR / "taxons_correspondances.csv"
+Base_Dir = Path(__file__).resolve().parent.parent
+Data_Dir = Base_Dir / "data" / "raw"
+Processed_Dir = Base_Dir / "data" / "processed"
+Referentiel_Dir = Base_Dir / "data" / "referentiel"
+Correspondances_Path = Referentiel_Dir / "taxons_correspondances.csv"
 
 # Création du dossier de sortie
-DOSSIER_SORTIE = BASE_DIR / "outputs" / "tables"
-DOSSIER_SORTIE.mkdir(parents=True, exist_ok=True)
+Dossier_Sortie = Base_Dir / "outputs" / "tables"
+Dossier_Sortie.mkdir(parents=True, exist_ok=True)
 
 # Chargement des données
-ARBORES_PATH = DATA_DIR / "les-arbres.csv"
-ARBOCLIMAT_PATH = DATA_DIR / "arboclimat-choix-des-essences.xlsx"
+Arbores_Path = Data_Dir / "les-arbres.csv"
+ArboClimat_Path = Data_Dir / "arboclimat-choix-des-essences.xlsx"
 
-df_arbres = pd.read_csv(ARBORES_PATH, sep=";", encoding="utf-8-sig")
-df_arboclimat = pd.read_excel(ARBOCLIMAT_PATH)
-df_correspondances = pd.read_csv(CORRESPONDANCES_PATH,encoding="utf-8-sig")
+df_arbres = pd.read_csv(Arbores_Path, sep=";", encoding="utf-8-sig")
+df_arboclimat = pd.read_excel(ArboClimat_Path)
+df_correspondances = pd.read_csv(Correspondances_Path,encoding="utf-8-sig")
 
 
 def normaliser_taxon(taxon):
@@ -94,11 +94,11 @@ print("Arbres sans données Arboclimat :",df_arbres_enrichis["Taxon"].isna().sum
 print("Nombre de colonnes après enrichissement :",len(df_arbres_enrichis.columns))
 
 # Export de l'inventaire enrichi
-CHEMIN_ENRICHI = DOSSIER_SORTIE / "arbres_enrichis.csv"
+Chemin_Enrichi = Dossier_Sortie / "arbres_enrichis.csv"
 
-df_arbres_enrichis.to_csv(CHEMIN_ENRICHI,index=False,encoding="utf-8-sig")
+df_arbres_enrichis.to_csv(Chemin_Enrichi,index=False,encoding="utf-8-sig")
 
-print("\nInventaire enrichi exporté :", CHEMIN_ENRICHI)
+print("\nInventaire enrichi exporté :", Chemin_Enrichi)
 
 # Identification des taxons complets
 taxon_complet = (df_arbres["GENRE"].notna() & df_arbres["ESPECE"].notna())
@@ -139,7 +139,7 @@ print(taxons_non_reconnus.value_counts().head(20))
 table_taxons_non_reconnus = (taxons_non_reconnus.value_counts().rename_axis("taxon_inventaire").reset_index(name="nombre_arbres"))
 
 # Export au format CSV
-CHEMIN_SORTIE = DOSSIER_SORTIE / "taxons_non_reconnus.csv"
+CHEMIN_SORTIE = Dossier_Sortie / "taxons_non_reconnus.csv"
 
 table_taxons_non_reconnus.to_csv(CHEMIN_SORTIE,index=False,encoding="utf-8-sig")
 

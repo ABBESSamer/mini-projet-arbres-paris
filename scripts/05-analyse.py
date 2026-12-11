@@ -4,8 +4,8 @@ from pathlib import Path
 from getpass import getpass
 
 # Paramètres et connexion
-racine = Path(__file__).resolve().parent.parent
-dossier_sortie = racine / "outputs" / "tables"
+Racine = Path(__file__).resolve().parent.parent
+dossier_sortie = Racine / "outputs" / "tables"
 dossier_sortie.mkdir(parents=True, exist_ok=True)
 
 mot_de_passe = getpass("Mot de passe PostgreSQL : ")
