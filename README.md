@@ -46,12 +46,11 @@ mini-projet-arbres-paris/
 │   └── 02-creation-table-stockage-carbone.sql
 │
 ├── scripts/
-│   ├── 01-exploration.py
-│   ├── 02-nettoyage.py
-│   ├── 03-importer-donnees.py
-│   ├── 04-importer-stockage-carbone.py
-│   ├── 05-analyse.py
-│   └── 06-extraire-qgis.py
+│   ├── utils.py
+│   ├── 01-preparation.py
+│   ├── 02-import.py
+│   ├── 03-analyse.py
+│   └── 04-extraction-qgis.py
 │
 ├── outputs/
 │   ├── tables/               # Résultats statistiques
@@ -67,31 +66,25 @@ mini-projet-arbres-paris/
 
 ## Méthodologie et chaîne de traitement
 
-Le traitement des données est organisé en plusieurs étapes.
+Le traitement des données repose sur un module commun (`scripts/utils.py`, qui regroupe les chemins, la lecture des fichiers, la normalisation et le rapprochement des taxons, la connexion PostgreSQL et l'export CSV) et est organisé en quatre étapes.
 
-### 1. Exploration des données
+### 1. Préparation, exploration et harmonisation
 
-Le script `01-exploration.py` permet d'examiner les sources, leurs dimensions, les valeurs manquantes, les doublons et les premières correspondances entre les taxons.
+Le script `01-preparation.py` examine les sources (dimensions, valeurs manquantes, doublons, identifiants), normalise les noms scientifiques et rapproche les taxons de l'inventaire avec le référentiel Arboclimat (correspondances directes puis contrôlées). Il exporte l'inventaire enrichi et la liste des taxons non reconnus dans `outputs/tables/`.
 
-### 2. Nettoyage et harmonisation
+### 2. Création et alimentation de la base de données
 
-Le script `02-nettoyage.py` normalise les noms scientifiques et réalise les rapprochements entre les taxons de l'inventaire et le référentiel Arboclimat, en distinguant les correspondances directes et contrôlées.
+Les scripts SQL définissent les tables, les index, les contraintes et la vue `v_arbres_resilience` dans la base PostgreSQL (non spatiale, avec les coordonnées stockées en `latitude` et `longitude`). Ils incluent `DROP ... IF EXISTS` pour pouvoir être relancés proprement.
 
-### 3. Création et alimentation de la base de données
+Le script `02-import.py` réinitialise les quatre tables (`TRUNCATE ... RESTART IDENTITY CASCADE`) puis importe en une seule transaction les essences, les correspondances taxonomiques, l'inventaire des arbres et les données détaillées de stockage du carbone.
 
-Les scripts SQL définissent les tables et les relations de la base PostgreSQL.
+### 3. Analyses statistiques
 
-Le script `03-importer-donnees.py` importe les arbres, les essences et les correspondances taxonomiques.
+Le script `03-analyse.py` exécute les requêtes d'analyse (effectifs et carbone par essence, carbone par arrondissement, robustesse climatique par arrondissement et par type d'espace via la domanialité, qualité des correspondances) et exporte les résultats au format CSV dans `outputs/tables/`.
 
-Le script `04-importer-stockage-carbone.py` importe les données détaillées relatives au stockage du carbone.
+### 4. Préparation des données cartographiques
 
-### 4. Analyses statistiques
-
-Le script `05-analyse.py` réalise les requêtes nécessaires à la production des indicateurs et exporte les résultats au format CSV dans `outputs/tables/`.
-
-### 5. Préparation des données cartographiques
-
-Le script `06-extraire-qgis.py` extrait les données géographiques depuis PostgreSQL afin de permettre leur exploitation dans QGIS.
+Le script `04-extraction-qgis.py` extrait les arbres enrichis et leurs coordonnées depuis PostgreSQL (`v_arbres_resilience` et `stockage_carbone`) pour générer `outputs/tables/arbres_qgis.csv`, prêt à être importé dans QGIS (EPSG:4326).
 
 Les résultats sont ensuite utilisés pour produire des cartes thématiques et interpréter leur répartition spatiale.
 
@@ -132,12 +125,10 @@ pip install pandas openpyxl "psycopg[binary]"
 Depuis la racine du projet, lancer les scripts Python selon les besoins et l'ordre de traitement :
 
 ```bash
-python scripts/01-exploration.py
-python scripts/02-nettoyage.py
-python scripts/03-importer-donnees.py
-python scripts/04-importer-stockage-carbone.py
-python scripts/05-analyse.py
-python scripts/06-extraire-qgis.py
+python scripts/01-preparation.py
+python scripts/02-import.py
+python scripts/03-analyse.py
+python scripts/04-extraction-qgis.py
 ```
 
 Les scripts d'importation et d'analyse nécessitent une base PostgreSQL correctement configurée et accessible.
