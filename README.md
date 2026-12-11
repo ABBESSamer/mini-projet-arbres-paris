@@ -27,7 +27,7 @@ Le projet utilise principalement les sources suivantes :
 | `arboclimat-choix-des-essences.xlsx` | Référentiel Arboclimat contenant les caractéristiques et indicateurs des essences. |
 | `bdd-choix-des-essences.csv` | Base complémentaire de choix des essences. |
 | `arboclimat-stockage-carbone.csv` | Données détaillées relatives au stockage du carbone. |
-| `taxons-correspondances.csv` | Référentiel de correspondances contrôlées entre les taxons de l'inventaire et ceux d'Arboclimat. |
+| `taxons_correspondances.csv` | Référentiel de correspondances contrôlées entre les taxons de l'inventaire et ceux d'Arboclimat. |
 
 Les données sources sont conservées dans `data/raw/` et les correspondances taxonomiques dans `data/referentiel/`.
 

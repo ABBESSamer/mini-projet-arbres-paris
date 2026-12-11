@@ -4,9 +4,9 @@ from pathlib import Path
 from getpass import getpass
 
 #Paramètres et connexion
-racine = Path(__file__).resolve().parent.parent
+Racine = Path(__file__).resolve().parent.parent
 
-dossier_sortie = racine / "outputs" / "tables"
+dossier_sortie = Racine / "outputs" / "tables"
 dossier_sortie.mkdir(parents=True, exist_ok=True)
 
 fichier_sortie = dossier_sortie / "arbres_qgis.csv"
