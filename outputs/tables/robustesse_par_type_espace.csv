@@ -1,2 +1,11 @@
-﻿type_emplacement,nombre_arbres_totale,resilience_elevee,resilience_moyenne,resilience_faible,score_absent,sans_correspondance,proportion_resilience_elevee_pct
-Arbre,220279,19943,9760,104459,9839,76278,9.05
+﻿domanialite,nombre_arbres_total,resilience_elevee,resilience_moyenne,resilience_faible,score_absent,sans_correspondance,proportion_resilience_elevee_pct
+Alignement,109934,5518,4029,66996,6608,26783,5.02
+Jardin,57136,7130,2250,19054,1511,27191,12.48
+CIMETIERE,31896,5823,2406,11732,1027,10908,18.26
+DASCO,8689,438,345,3242,209,4455,5.04
+PERIPHERIQUE,6012,550,377,1872,152,3061,9.15
+DJS,4880,353,296,1168,303,2760,7.23
+DFPE,1584,115,53,357,25,1034,7.26
+DAC,119,14,4,27,4,70,11.76
+DASES,28,2,0,10,0,16,7.14
+,1,0,0,1,0,0,0.00
