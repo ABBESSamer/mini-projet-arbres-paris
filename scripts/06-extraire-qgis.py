@@ -50,24 +50,19 @@ try:
     """
 
     arbres = pd.read_sql_query(requete, connexion)
-
     print("Nombre d'arbres extraits :", len(arbres))
 
     # Separation des coordonnees geographiques
-
     print("---Préparation des coordonnées géographiques...---")
 
     # Format source : latitude, longitude
     coordonnees = arbres["geo_point_2d"].str.split(",", n=1, expand=True)
 
     arbres["latitude"] = pd.to_numeric(coordonnees[0].str.strip(),errors="coerce")
-
     arbres["longitude"] = pd.to_numeric(coordonnees[1].str.strip(),errors="coerce")
 
     # Contrôle des coordonnées
-    coordonnees_valides = (arbres["latitude"].between(-90, 90)
-        & arbres["longitude"].between(-180, 180))
-
+    coordonnees_valides = (arbres["latitude"].between(-90, 90) & arbres["longitude"].between(-180, 180))
     nombre_invalides = (~coordonnees_valides).sum()
 
     # Conservation des arbres ayant des coordonnées géographiques valides.
@@ -81,9 +76,7 @@ try:
     arbres["y"] = arbres["latitude"]
 
     # Calcul des potentiels théoriques par arbre.
-
     arbres["potentiel_annuel_tco2_an"] = (arbres["stock_annuel_tco2_an"])
-
     arbres["stock_mature_theorique_tco2"] = (arbres["stock_mature_tco2"])
 
     # Suppression de la colonne source brute

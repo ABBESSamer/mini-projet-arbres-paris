@@ -7,7 +7,7 @@ DATA_DIR = BASE_DIR / "data" / "raw"
 
 # Fichiers sources
 ARBORES_PATH = DATA_DIR / "les-arbres.csv"
-BDD_ESSENCES_PATH = DATA_DIR / "bdd choix des essences.csv"
+BDD_ESSENCES_PATH = DATA_DIR / "bdd-choix-des-essences.csv"
 ARBOCLIMAT_PATH = DATA_DIR / "arboclimat-choix-des-essences.xlsx"
 
 # Chargement des données
@@ -38,36 +38,22 @@ print("\n--- Comparaison des référentiels ---")
 print("Référentiels identiques :", df_bdd_essences.equals(df_arboclimat))
 
 # Harmonisation des noms scientifiques
-df_arbres["taxon_recherche"] = (
-    df_arbres["GENRE"].fillna("").str.lower().str.strip()
-    + " "
-    + df_arbres["ESPECE"].fillna("").str.lower().str.strip()
-).str.replace(r"\s+", " ", regex=True).str.strip()
+df_arbres["taxon_recherche"] = (df_arbres["GENRE"].fillna("").str.lower().str.strip()
+    + " " + df_arbres["ESPECE"].fillna("").str.lower().str.strip()).str.replace(r"\s+", " ", regex=True).str.strip()
 
-df_arboclimat["taxon_recherche"] = (
-    df_arboclimat["Taxon"].str.lower()
-    .str.replace(r"\s+", " ", regex=True)
-    .str.strip()
-)
+df_arboclimat["taxon_recherche"] = (df_arboclimat["Taxon"].str.lower()
+    .str.replace(r"\s+", " ", regex=True).str.strip())
 
 # Recherche des correspondances exactes
 taxons_references = set(df_arboclimat["taxon_recherche"])
 
-taxon_complet = (
-    df_arbres["GENRE"].notna()
-    & df_arbres["ESPECE"].notna()
-)
+taxon_complet = (df_arbres["GENRE"].notna() & df_arbres["ESPECE"].notna())
 
-correspondance = (
-    taxon_complet
-    & df_arbres["taxon_recherche"].isin(taxons_references)
-)
+correspondance = (taxon_complet& df_arbres["taxon_recherche"].isin(taxons_references))
 
 nombre_correspondances = correspondance.sum()
 taux_global = correspondance.mean() * 100
-taux_taxons_complets = (
-    nombre_correspondances / taxon_complet.sum() * 100
-)
+taux_taxons_complets = (nombre_correspondances / taxon_complet.sum() * 100)
 
 print("\n--- Correspondance des essences ---")
 print("Arbres correspondants :", nombre_correspondances)
@@ -75,9 +61,7 @@ print("Taux sur tous les arbres :", round(taux_global, 2), "%")
 print("Taux parmi les taxons complets :", round(taux_taxons_complets, 2), "%")
 
 # Identification des taxons non reconnus
-taxons_non_reconnus = df_arbres.loc[
-    taxon_complet & ~correspondance, "taxon_recherche"
-]
+taxons_non_reconnus = df_arbres.loc[taxon_complet & ~correspondance, "taxon_recherche"]
 
 print("\n--- 20 principaux taxons non reconnus ---")
 print(taxons_non_reconnus.value_counts().head(20))

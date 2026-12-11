@@ -31,8 +31,7 @@ def normaliser_taxon(taxon):
 
 
 # Normalisation des noms scientifiques dans l'inventaire
-df_arbres["taxon_recherche"] = (df_arbres["GENRE"].fillna("") + " "+ df_arbres["ESPECE"].fillna("")
-).apply(normaliser_taxon)
+df_arbres["taxon_recherche"] = (df_arbres["GENRE"].fillna("") + " "+ df_arbres["ESPECE"].fillna("")).apply(normaliser_taxon)
 
 # Normalisation des taxons dans le référentiel Arboclimat
 df_arboclimat["taxon_recherche"] = (df_arboclimat["Taxon"].apply(normaliser_taxon))
@@ -49,8 +48,7 @@ df_arbres["statut_correspondance"] = ""
 df_arbres.loc[df_arbres["taxon_arboclimat"].notna(),"statut_correspondance"] = "directe"
 
 # Normalisation des noms dans la table de correspondance
-df_correspondances["taxon_inventaire_normalise"] = (df_correspondances["taxon_inventaire"]
-    .apply(normaliser_taxon))
+df_correspondances["taxon_inventaire_normalise"] = (df_correspondances["taxon_inventaire"].apply(normaliser_taxon))
 
 df_correspondances["taxon_arboclimat_normalise"] = (df_correspondances["taxon_arboclimat"]
     .apply(normaliser_taxon))
@@ -75,8 +73,7 @@ df_arbres.loc[taxons_sans_correspondance,"taxon_arboclimat"] = (
     df_arbres.loc[taxons_sans_correspondance,"taxon_recherche"].map(referentiel_manuel))
 
 # Identification des correspondances contrôlées
-df_arbres.loc[taxons_sans_correspondance
-    & df_arbres["taxon_arboclimat"].notna(),"statut_correspondance"] = "controlee"
+df_arbres.loc[taxons_sans_correspondance & df_arbres["taxon_arboclimat"].notna(),"statut_correspondance"] = "controlee"
 
 # Préparation de la clé de rapprochement avec Arboclimat
 df_arbres["taxon_arboclimat_normalise"] = (df_arbres["taxon_arboclimat"].apply(normaliser_taxon))
@@ -85,8 +82,7 @@ df_arbres["taxon_arboclimat_normalise"] = (df_arbres["taxon_arboclimat"].apply(n
 df_arboclimat_enrichissement = df_arboclimat.rename(columns={"taxon_recherche": "taxon_arboclimat_normalise"})
 
 # Enrichissement de l'inventaire avec les données Arboclimat
-df_arbres_enrichis = df_arbres.merge(df_arboclimat_enrichissement,
-    on="taxon_arboclimat_normalise",how="left",validate="many_to_one")
+df_arbres_enrichis = df_arbres.merge(df_arboclimat_enrichissement,on="taxon_arboclimat_normalise",how="left",validate="many_to_one")
 
 # Vérification de l'enrichissement
 nombre_arbres_enrichis = df_arbres_enrichis["Taxon"].notna().sum()
@@ -100,14 +96,12 @@ print("Nombre de colonnes après enrichissement :",len(df_arbres_enrichis.column
 # Export de l'inventaire enrichi
 CHEMIN_ENRICHI = DOSSIER_SORTIE / "arbres_enrichis.csv"
 
-df_arbres_enrichis.to_csv(CHEMIN_ENRICHI,index=False,
-    encoding="utf-8-sig")
+df_arbres_enrichis.to_csv(CHEMIN_ENRICHI,index=False,encoding="utf-8-sig")
 
 print("\nInventaire enrichi exporté :", CHEMIN_ENRICHI)
 
 # Identification des taxons complets
-taxon_complet = (df_arbres["GENRE"].notna()
-    & df_arbres["ESPECE"].notna())
+taxon_complet = (df_arbres["GENRE"].notna() & df_arbres["ESPECE"].notna())
 
 # Identification de toutes les correspondances
 correspondance_finale = (df_arbres["taxon_arboclimat"].notna())
@@ -142,8 +136,7 @@ print("\n--- 20 taxons non reconnus les plus fréquents ---")
 print(taxons_non_reconnus.value_counts().head(20))
 
 # Comptage des occurrences de chaque taxon non reconnu
-table_taxons_non_reconnus = (taxons_non_reconnus.value_counts()
-    .rename_axis("taxon_inventaire").reset_index(name="nombre_arbres"))
+table_taxons_non_reconnus = (taxons_non_reconnus.value_counts().rename_axis("taxon_inventaire").reset_index(name="nombre_arbres"))
 
 # Export au format CSV
 CHEMIN_SORTIE = DOSSIER_SORTIE / "taxons_non_reconnus.csv"

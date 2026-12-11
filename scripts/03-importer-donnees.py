@@ -11,13 +11,11 @@ FICHIER_ESSENCES = RACINE / "data/raw/arboclimat-choix-des-essences.xlsx"
 FICHIER_CORRESPONDANCES = RACINE / "data/referentiel/taxons_correspondances.csv"
 
 # Fonctions utiles
-
 def normaliser_taxon(taxon):
     """Normalise un nom pour faciliter les comparaisons."""
     if pd.isna(taxon):
         return ""
     return " ".join(str(taxon).lower().split())
-
 
 def valeur_sql(valeur):
     """Convertit les valeurs manquantes de pandas en NULL."""
@@ -27,16 +25,13 @@ def valeur_sql(valeur):
         return valeur.item()
     return valeur
 
-
 def inserer_par_lots(cursor, requete, donnees, taille_lot=5000):
     """Insère les données par lots pour éviter une insertion ligne par ligne."""
     for debut in range(0, len(donnees), taille_lot):
         lot = donnees[debut:debut + taille_lot]
         cursor.executemany(requete, lot)
 
-
 # Connexion à PostgreSQL
-
 mot_de_passe = getpass("Mot de passe PostgreSQL : ")
 
 connexion = psycopg.connect(
@@ -54,13 +49,10 @@ try:
     with connexion.cursor() as curseur:
 
         # Lecture des fichiers
-
         print("\nLecture des fichiers...")
 
         arbres = pd.read_csv(FICHIER_ARBRES,sep=";",encoding="utf-8-sig")
-
         essences = pd.read_excel(FICHIER_ESSENCES)
-
         correspondances = pd.read_csv(FICHIER_CORRESPONDANCES,encoding="utf-8-sig")
 
         print(f"Arbres : {len(arbres)}")
@@ -68,7 +60,6 @@ try:
         print(f"Correspondances : {len(correspondances)}")
 
         # Preparation des essences
-
         essences["taxon_normalise"] = essences["Taxon"].apply(normaliser_taxon)
 
         essences = essences.drop_duplicates(subset=["taxon_normalise"])
@@ -151,16 +142,10 @@ try:
             );
         """
 
-        donnees_essences = [
-            tuple(valeur_sql(v) for v in ligne)
-            for ligne in essences_sql.itertuples(
-                index=False, name=None
-            )
-        ]
+        donnees_essences = [tuple(valeur_sql(v) for v in ligne)
+            for ligne in essences_sql.itertuples(index=False, name=None)]
 
-        inserer_par_lots(
-            curseur, requete_essences, donnees_essences
-        )
+        inserer_par_lots(curseur, requete_essences, donnees_essences)
 
         print("Essences importées.")
 
@@ -170,7 +155,6 @@ try:
         referentiel = {normaliser_taxon(taxon): id_essence for id_essence, taxon in curseur.fetchall()}
 
         # Import des correspondances taxonomiques
-
         correspondances["taxon_normalise"] = (correspondances["taxon_arboclimat"].apply(normaliser_taxon))
 
         correspondances["id_essence"] = (correspondances["taxon_normalise"].map(referentiel))
@@ -200,11 +184,7 @@ try:
             for ligne in correspondances.itertuples(index=False)
         ]
 
-        inserer_par_lots(
-            curseur,
-            requete_correspondances,
-            donnees_correspondances
-        )
+        inserer_par_lots(curseur,requete_correspondances,donnees_correspondances)
 
         # Dictionnaire des correspondances contrôlées.
         correspondances_manuel = {
@@ -216,23 +196,15 @@ try:
         print("Correspondances importées.")
 
         # Preparation des arbres
-
         arbres["taxon_normalise"] = (arbres["GENRE"].fillna("").astype(str).str.strip()
             + " " + arbres["ESPECE"].fillna("").astype(str).str.strip()).apply(normaliser_taxon)
-
         arbres["taxon_cible"] = arbres["taxon_normalise"].copy()
-
         arbres["taxon_cible"] = arbres["taxon_cible"].map(lambda taxon: correspondances_manuel.get(taxon, taxon))
-
         arbres["id_essence"] = arbres["taxon_cible"].map(referentiel)
-
         arbres["id_essence"] = arbres["id_essence"].astype("Int64")
-
         arbres["statut_correspondance"] = ""
-
         arbres.loc[arbres["id_essence"].notna() & (arbres["taxon_normalise"] == arbres["taxon_cible"]),
             "statut_correspondance"] = "directe"
-
         arbres.loc[arbres["id_essence"].notna()& (arbres["taxon_normalise"] != arbres["taxon_cible"]),
             "statut_correspondance"] = "controlee"
 
@@ -257,11 +229,8 @@ try:
         })
 
         arbres_sql["idbase"] = pd.to_numeric(arbres_sql["idbase"], errors="raise")
-
         arbres_sql["circonference_cm"] = pd.to_numeric(arbres_sql["circonference_cm"], errors="coerce")
-
         arbres_sql["hauteur_m"] = pd.to_numeric(arbres_sql["hauteur_m"], errors="coerce")
-
         colonnes_arbres = [
             "idbase",
             "type_emplacement",
@@ -282,11 +251,9 @@ try:
             "id_essence",
             "statut_correspondance"
         ]
-
         arbres_sql = arbres_sql[colonnes_arbres]
 
-        # 8. Importation des arbres par lots.
-
+        # Importation des arbres par lots.
         requete_arbres = """
             INSERT INTO arbres (
                 idbase, type_emplacement, domanialite,
@@ -304,11 +271,8 @@ try:
 
         for debut in range(0, len(arbres_sql), 5000):
             lot = arbres_sql.iloc[debut:debut + 5000]
-
-            donnees = [
-                tuple(valeur_sql(v) for v in ligne)
-                for ligne in lot.itertuples(index=False, name=None)
-            ]
+            donnees = [tuple(valeur_sql(v) for v in ligne)
+                for ligne in lot.itertuples(index=False, name=None)]
 
             curseur.executemany(requete_arbres, donnees)
 
@@ -321,23 +285,14 @@ try:
     connexion.commit()
 
     # Bilan final de l'importation
-
     with connexion.cursor() as curseur:
-
         curseur.execute("SELECT COUNT(*) FROM essences;")
         nb_essences = curseur.fetchone()[0]
-
         curseur.execute("SELECT COUNT(*) FROM arbres;")
         nb_arbres = curseur.fetchone()[0]
-
-        curseur.execute(
-            "SELECT COUNT(*) FROM arbres WHERE id_essence IS NOT NULL;"
-        )
+        curseur.execute("SELECT COUNT(*) FROM arbres WHERE id_essence IS NOT NULL;")
         nb_associes = curseur.fetchone()[0]
-
-        curseur.execute(
-            "SELECT COUNT(*) FROM correspondances_taxons;"
-        )
+        curseur.execute("SELECT COUNT(*) FROM correspondances_taxons;")
         nb_correspondances = curseur.fetchone()[0]
 
     print("\n========== BILAN DE L'IMPORTATION ==========")

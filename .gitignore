@@ -1,31 +1,28 @@
-# Données intermédiaires générées
-data/processed/*
-!data/processed/.gitkeep
-# Python
-__pycache__/
-*.py[cod]
+# Environnements Python
 .venv/
 venv/
+__pycache__/
+*.py[cod]
 # Jupyter
 .ipynb_checkpoints/
 # IDE
 .vscode/
-# Fichiers temporaires
-*.log
-*.tmp
-*.part
 # Variables d'environnement et secrets
 .env
 .env.*
 !.env.example
-# PostgreSQL : sauvegardes locales
+# Fichiers temporaires
+*.log
+*.tmp
+*.part
+# Sauvegardes PostgreSQL locales
 *.dump
 *.backup
-# Fichiers temporaires QGIS
+# Sauvegardes temporaires QGIS
 *.qgz~
 *.qgs~
+*.qgd~
 # Fichiers système
 .DS_Store
 Thumbs.db
-# Fichier enrichi de nettoyage.py
-outputs/tables/arbres_enrichis.csv
+desktop.ini
