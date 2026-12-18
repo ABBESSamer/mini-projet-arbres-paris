@@ -63,8 +63,10 @@ Les neuf CSV sont enregistrés dans [outputs/tables/](outputs/tables/). Vérifie
 
 ## Cartographie dans QGIS
 
+Télécharger ou cloner le dépôt entier, puis ouvrir le [projet QGIS en Lambert-93](outputs/cartographie/arbres_paris_lambert93.qgz). Les chemins des couches sont relatifs au dossier du projet. Le fond OpenStreetMap nécessite une connexion Internet. Les PDF sont dans [le dossier de cartographie](outputs/cartographie/).
+
+Les mises en page finales portent les noms `Carte 1 - Répartition des arbres`, `Carte 2 - Résilience`, `Carte 3 - Carbone.` et `Carte 4 - Essences`.
+
 Pour travailler directement sur les données exportées, ouvrir `outputs/tables/arbres_qgis.csv` comme couche de texte délimité. Sélectionner UTF-8, le séparateur point-virgule, X = `longitude`, Y = `latitude` et le SCR WGS 84 (EPSG:4326).
 
 Pour une carte limitée aux 20 arrondissements, filtrer la couche avec `"arrondissement" LIKE 'PARIS %'`. Conserver des classes distinctes pour les arbres sans correspondance et les scores absents.
-
-Le dossier [outputs/cartographie/](outputs/cartographie/) est prévu pour le projet QGIS, ses couches complémentaires et les cartes exportées.
